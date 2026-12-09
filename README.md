@@ -12,15 +12,15 @@ Pre-built Windows x64 binaries are on the [Releases](https://github.com/Dazaike/
 
 | File | Description |
 |------|-------------|
-| `Ducky.exe` | Main tray app |
-| `Ducky.Calibrate.exe` | Calibration tool for measuring notification durations |
+| `ducky.exe` | Main tray app |
+| `ducky-calibrate.exe` | Calibration tool for measuring notification durations |
 
 No installer required — download, run, and use the system tray icon.
 
 ## Quick start
 
-1. Run **Ducky.Calibrate.exe**, pick a target app, trigger notifications and voice messages, then export calibration.
-2. Run **Ducky.exe**, play background music, and play a voice message — music should duck after your calibrated threshold.
+1. Run **ducky-calibrate.exe**, pick a target app, trigger notifications and voice messages, then export calibration.
+2. Run **ducky.exe**, play background music, and play a voice message — music should duck after your calibrated threshold.
 3. Open **Settings** from the tray to switch between Mute, Duck (with fade), and Pause modes.
 
 ## Features
@@ -54,35 +54,35 @@ Stored at `%AppData%\Ducky\settings.json` (tray → **Settings**).
 
 ## Build from source
 
-**Requirements:** Windows 10/11, .NET 8 SDK
+**Requirements:** Windows 10/11, a Rust toolchain (`x86_64-pc-windows-msvc`) with the MSVC build tools and Windows SDK
 
 ```powershell
 git clone https://github.com/Dazaike/Ducky.git
 cd Ducky
-dotnet build Ducky.sln
+cargo build
 ```
 
 ### Run locally
 
 ```powershell
-dotnet run --project src/Ducky/Ducky.csproj
-dotnet run --project src/Ducky.Calibrate/Ducky.Calibrate.csproj
+cargo run --bin ducky
+cargo run --bin ducky-calibrate
 ```
 
-### Publish release builds
+### Release builds
 
 ```powershell
-.\scripts\publish-aot.ps1
+cargo build --release
 ```
 
-Produces self-contained single-file executables (bundles the .NET 8 runtime — no install required):
+Produces small, self-contained executables (no runtime to install):
 
-- `publish/Ducky/win-x64/Ducky.exe`
-- `publish/Ducky.Calibrate/win-x64/Ducky.Calibrate.exe`
+- `target/release/ducky.exe`
+- `target/release/ducky-calibrate.exe`
 
 ## How it works
 
-- Monitors target app audio sessions via WASAPI peak metering
+- Monitors target app audio sessions via WASAPI peak metering (written in Rust on the `windows` crate)
 - Uses **playback duration** to distinguish notification pings from voice messages
 - Only ducks when background music is actively playing on the configured device
 - Event-driven session detection with polling fallback

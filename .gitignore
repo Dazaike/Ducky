@@ -1,13 +1,8 @@
 # Build outputs
-bin/
-obj/
-publish/
+/target/
 
 # IDE
-.vs/
 .idea/
-*.user
-*.suo
 
 # OS
 Thumbs.db
@@ -16,5 +11,4 @@ Desktop.ini
 # Logs and local settings
 *.log
 
-# NuGet
-packages/
+/dist/
